@@ -5,7 +5,7 @@ export function RecipePage() {
   const { recipe } = useLoaderData({ from: '/$recipeId' as any }) as { recipe: Recipe }
   if (!recipe) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex items-center justify-center py-12">
         <div className="text-lg text-red-600">Recipe not found</div>
         <Link {...({ to: '/' } as any)} className="ml-4 text-blue-600 hover:underline">
           Back to recipes
@@ -15,7 +15,7 @@ export function RecipePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="py-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Link
           {...({ to: '/' } as any)}

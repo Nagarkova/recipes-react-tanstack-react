@@ -8,6 +8,11 @@ export const recipesRoute = createRoute({
   getParentRoute: () => Root,
   path: '/',
   component: RecipesPage,
+  validateSearch: (search: Record<string, unknown>) => {
+    return {
+      q: (search.q as string) || '',
+    }
+  },
 })
 
 export const recipeRoute = createRoute({

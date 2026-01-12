@@ -2,6 +2,7 @@ import { Outlet, createRootRoute } from '@tanstack/react-router'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { TanStackRouterDevtools } from '@tanstack/router-devtools'
 import { apiInstance } from '../api/apiInstance'
+import { Navigation } from '../components/Navigation'
 import '../app.css'
 
 export const queryClient = new QueryClient({
@@ -20,7 +21,10 @@ apiInstance.setQueryClient(queryClient)
 function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <div className="min-h-screen bg-gray-50">
+        <Navigation />
+        <Outlet />
+      </div>
       <TanStackRouterDevtools />
     </QueryClientProvider>
   )

@@ -1,15 +1,17 @@
 import { useQuery } from '@tanstack/react-query'
-import { Link } from '@tanstack/react-router'
-import { getRecipes } from '../../api/services/recipes'
+import { Link, useSearch } from '@tanstack/react-router'
+import { getRecipes, searchRecipes } from '../../api/services/recipes'
 
 export function RecipesPage() {
+  const { q: searchQuery = '' } = useSearch({ from: '/' as any }) as { q?: string }
+
   const { data: recipes, isLoading, error } = useQuery({
-    queryKey: ['recipes'],
-    queryFn: getRecipes,
+    queryKey: ['recipes', searchQuery],
+    queryFn: () => (searchQuery ? searchRecipes(searchQuery) : getRecipes()),
   })
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex items-center justify-center py-12">
         <div className="text-lg text-gray-600">Loading recipes...</div>
       </div>
     )
@@ -17,22 +19,31 @@ export function RecipesPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex items-center justify-center py-12">
         <div className="text-lg text-red-600">Error loading recipes</div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-2">Recipes</h1>
-          <p className="text-gray-600">Discover delicious recipes</p>
+          <p className="text-gray-600">
+            {searchQuery
+              ? `Search results for "${searchQuery}" (${recipes?.length || 0} found)`
+              : 'Discover delicious recipes'}
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {recipes?.map((recipe) => (
+        {recipes && recipes.length === 0 && searchQuery ? (
+          <div className="text-center py-12">
+            <p className="text-gray-500 text-lg">No recipes found matching "{searchQuery}"</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {recipes?.map((recipe) => (
             <Link
               key={recipe.id}
               {...({
@@ -70,8 +81,9 @@ export function RecipesPage() {
                 )}
               </div>
             </Link>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )

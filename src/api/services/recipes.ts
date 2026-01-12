@@ -54,3 +54,8 @@ export async function getRecipe(id: string): Promise<Recipe> {
   const response = await apiInstance.get<RecipeResponse>(`/${id}`)
   return response
 }
+
+export async function searchRecipes(query: string): Promise<Recipe[]> {
+  const response = await apiInstance.get<RecipesResponse>(`/search?q=${encodeURIComponent(query)}`)
+  return response.recipes
+}
